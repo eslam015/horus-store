@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="EYE OF HORUS">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EFEAE1"/>
+      <stop offset="1" stop-color="#CFC6B6"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="50%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.10"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="26" stdDeviation="26" flood-color="#000000" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="#EDE7DC"/>
+  <ellipse cx="400" cy="960" rx="250" ry="26" fill="#000000" opacity="0.08"/>
+  <g filter="url(#soft)">
+    <path d="M350,255 C365,318 535,318 550,255 L620,275 L760,330 L790,470 L665,520 L645,512 L660,940 L240,940 L255,512 L235,520 L110,470 L140,330 L280,275 Z" fill="url(#g)"/>
+  </g>
+  <path d="M350,255 C365,318 535,318 550,255 L620,275 L760,330 L790,470 L665,520 L645,512 L660,940 L240,940 L255,512 L235,520 L110,470 L140,330 L280,275 Z" fill="url(#vig)"/>
+  <g opacity="0.55" fill="none" stroke="#CFC6B6" stroke-width="2">
+    <path d="M255,512 L240,940"/>
+    <path d="M645,512 L660,940"/>
+  </g>
+  <path d="M350,255 C365,318 535,318 550,255" fill="none" stroke="#CFC6B6" stroke-width="7" opacity="0.85"/>
+  <path d="M356,262 C372,306 528,306 544,262" fill="none" stroke="#EFEAE1" stroke-width="4" opacity="0.5"/>
+  <g transform="translate(0,196)"><g fill="none" stroke="#141416" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M400,262 L486,392 L314,392 Z"/>
+      <path d="M400,262 L400,392"/>
+      <path d="M330,330 L470,330"/>
+      <path d="M300,420 L500,420"/>
+      <circle cx="400" cy="470" r="26"/>
+      <path d="M290,510 L510,510"/>
+    </g></g>
+  <text x="400" y="812" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17"
+        letter-spacing="6" fill="#141416" opacity="0.65">HORUS</text>
+</svg>
