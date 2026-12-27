@@ -286,6 +286,8 @@
 
       var btn = $("#submit-btn");
       var no = orderNumber();
+      var mode = S.orderMode || "whatsapp";
+      if (mode !== "netlify") { btn.disabled = true; btn.textContent = "تم"; done(no, summaryText, false); return; }
       btn.disabled = true; btn.textContent = "جاري الإرسال…";
 
       var data = new URLSearchParams();
