@@ -56,8 +56,7 @@
   function totals() {
     var lines = readCart();
     var sub = lines.reduce(function (a, l) { var p = find(l.id); return a + (p ? p.price * l.qty : 0); }, 0);
-    var ship = lines.length === 0 ? 0 : (sub >= S.shipping.freeOver ? 0 : S.shipping.flat);
-    return { lines: lines, sub: sub, ship: ship, total: sub + ship };
+    return { lines: lines, sub: sub, total: sub };
   }
   function paintCount() {
     var n = cartCount();
@@ -138,15 +137,9 @@
           '<button type="button" data-step="1" aria-label="زيادة الكمية">+</button></div>' +
           '<button type="button" class="btn btn--block" id="add">ضيف للسلة</button>' +
         '</div>' +
-        '<ul class="pdp-points">' +
-          '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> شحن لكل محافظات مصر خلال ٢–٥ أيام</li>' +
-          '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> استبدال خلال ١٤ يوم لو المقاس مش مظبوط</li>' +
-          '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> الدفع عند الاستلام</li>' +
-        '</ul>' +
         '<div class="accordion" id="details">' +
           '<details open><summary>التفاصيل</summary><p>' + p.details.map(esc).join(" • ") + '</p></details>' +
           '<details><summary>المقاسات</summary><p>S (صدر ٩٦ سم) • M (١٠٢) • L (١٠٨) • XL (١١٤) • 2XL (١٢٠). لو بين مقاسين خد الأكبر.</p></details>' +
-          '<details><summary>الشحن والاستبدال</summary><p>' + esc(S.shipping.note) + ' الاستبدال خلال ١٤ يوم بشرط إن التيشيرت ما اتغسلش.</p></details>' +
         '</div>' +
       '</div>';
 
@@ -202,10 +195,9 @@
       }).join("") + '</div>' +
       '<aside class="summary"><h2>ملخص الأوردر</h2>' +
         '<div class="sum-line"><span>المجموع الفرعي</span><span>' + money(t.sub) + '</span></div>' +
-        '<div class="sum-line"><span>الشحن</span><span>' + (t.ship ? money(t.ship) : "مجانًا") + '</span></div>' +
         '<div class="sum-line sum-line--total"><span>الإجمالي</span><span>' + money(t.total) + '</span></div>' +
         '<a class="btn btn--block" href="checkout.html" style="margin-top:14px">إتمام الأوردر</a>' +
-        '<p class="sum-note">' + esc(S.shipping.note) + ' الدفع عند الاستلام.</p>' +
+        '<p class="sum-note">الشحن وطريقة الدفع هيتأكدوا معاك.</p>' +
         '<a class="btn btn--ghost btn--block btn--sm" href="shop.html" style="margin-top:8px">كمّل تسوق</a>' +
       '</aside>';
 
@@ -245,14 +237,13 @@
         '<div class="ol-price">' + money(p.price * l.qty) + '</div></div>';
     }).join("") +
       '<div class="sum-line" style="margin-top:12px"><span>المجموع الفرعي</span><span>' + money(t.sub) + '</span></div>' +
-      '<div class="sum-line"><span>الشحن</span><span>' + (t.ship ? money(t.ship) : "مجانًا") + '</span></div>' +
       '<div class="sum-line sum-line--total"><span>الإجمالي</span><span>' + money(t.total) + '</span></div>' +
-      '<p class="sum-note">الدفع عند الاستلام. هنتواصل معاك على رقمك لتأكيد الأوردر قبل الشحن.</p>';
+      '<p class="sum-note">هنتواصل معاك على رقمك لتأكيد الأوردر.</p>';
 
     var summaryText = t.lines.map(function (l) {
       var p = find(l.id);
       return "• " + p.name + " | مقاس " + l.size + " | عدد " + l.qty + " | " + money(p.price * l.qty);
-    }).join("\n") + "\nالمجموع: " + money(t.sub) + " + شحن " + (t.ship ? money(t.ship) : "0") + " = " + money(t.total);
+    }).join("\n") + "\nالمجموع: " + money(t.sub) + "\nالشحن وطريقة الدفع هيتأكدوا معاك.";
 
     var form = $("#order-form");
     $("#f-summary").value = summaryText;
@@ -297,7 +288,6 @@
       data.set("phone", form.elements.phone.value.trim());
       data.set("governorate", form.elements.gov.value);
       data.set("address", form.elements.address.value.trim());
-      data.set("payment", form.elements.payment.value);
       data.set("notes", form.elements.notes.value.trim());
       data.set("items", $("#f-items").value);
       data.set("total", $("#f-total").value);
