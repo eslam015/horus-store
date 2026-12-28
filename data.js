@@ -21,7 +21,7 @@ window.HORUS = {
   products: [
     {
       id: "horus-core", name: "تيشيرت حورس الأساسي", sub: "أسود — طبعة عين حورس",
-      price: 480, compareAt: 550, image: "tee-core.svg",
+      price: 480, image: "tee-core.svg",
       badge: "الأكثر مبيعًا", colors: "أسود",
       desc: "التصميم اللي بدأنا بيه. طبعة عين حورس صغيرة على الصدر، قطن مصري ١٠٠٪ وقطعة تقعد معاك سنين.",
       details: ["قطن مصري ١٠٠٪", "قصّة Regular مش ضيقة", "طبعة سيلك سكرين مش بتقشر"]

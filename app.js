@@ -94,7 +94,7 @@
         '<h3 class="card-name"><a href="product.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.name) + '</a></h3>' +
         '<p class="card-sub">' + esc(p.sub) + '</p>' +
         '<div class="card-foot"><span class="price">' + money(p.price) +
-          (p.compareAt ? '<s>' + money(p.compareAt) + '</s>' : "") + '</span>' +
+          '</span>' +
           '<a class="btn btn--ghost btn--sm" href="product.html?id=' + encodeURIComponent(p.id) + '">اختار</a>' +
         '</div>' +
       '</div></article>';
@@ -123,8 +123,7 @@
         '<h1>' + esc(p.name) + '</h1>' +
         '<p class="pdp-sub">' + esc(p.sub) + '</p>' +
         '<div class="pdp-price"><span class="price">' + money(p.price) + '</span>' +
-          (p.compareAt ? '<s style="color:var(--muted);font-size:14px">' + money(p.compareAt) + '</s>' : "") +
-          '<small style="color:var(--muted);font-size:12.5px">شامل الضريبة</small></div>' +
+          '</div>' +
         '<p class="pdp-desc">' + esc(p.desc) + '</p>' +
         '<div class="opt-label"><span>المقاس</span><a href="#details">دليل المقاسات</a></div>' +
         '<div class="sizes" role="group" aria-label="اختيار المقاس">' +
